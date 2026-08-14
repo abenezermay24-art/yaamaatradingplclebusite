@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAAMAA Trading PLC Lebu Site</title>
+
+  
+  <link rel="icon" type="image/png" href="yaa.webp">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #333;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background-color: #1c2340;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      height: 100%;
+      align-items: center;
+    }
+
+    nav a {
+      color: #d1d5db;
+      text-decoration: none;
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    nav a.active {
+      background-color: #a3e635;
+      color: #1c2340;
+      font-weight: 600;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .page-section.active-page {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 400px;
+      background-color: #ffffff;
+    }
+
+    .hero-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-content {
+      background-color: #a3e635;
+      color: #1c2340;
+      padding: 60px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      line-height: 1.4;
+      max-width: 450px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .feature-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: #ffffff;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .feature-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .feature-text {
+      padding: 40px;
+    }
+
+    .feature-text h2 {
+      font-size: 2rem;
+      color: #1f2937;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    .feature-text p {
+      color: #6b7280;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .info-box {
+      background-color: #ffffff;
+      padding: 50px 40px;
+      border-radius: 4px;
+      margin-bottom: 40px;
+    }
+
+    .info-box h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .info-box .subtitle {
+      color: #84cc16;
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .team-card {
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .team-card-body {
+      padding: 20px;
+    }
+
+    .team-card-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .role {
+      color: #65a30d;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      background: #eef2f6;
+      padding: 40px;
+      border-radius: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .btn-submit {
+      background: #eef2f6;
+      border: 2px solid #84cc16;
+      color: #65a30d;
+      padding: 10px 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background: #84cc16;
+      color: #ffffff;
+    }
+
+    footer {
+      background-color: #2a3827;
+      color: #ffffff;
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <header>
+    <div class="logo-container" onclick="showPage('home')">
+      <img src="yaa.webp" alt="YAAMAA Logo" class="logo-img">
+      <span>YAAMAA Trading PLC Lebu Site</span>
+    </div>
+    <nav>
+      <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+      <a id="nav-about" onclick="showPage('about')">About Us</a>
+      <a id="nav-contact" onclick="showPage('contact')">Contact</a>
+    </nav>
+  </header>
+
+  
+  <div id="page-home" class="page-section active-page">
+    <section class="hero">
+      <div class="hero-img-container">
+        <img src="yaaa.jpg" alt="Apartment Exterior">
+      </div>
+      <div class="hero-content">
+        <h1>Discover modern apartments in prime locations with YAAMAA Trading PLC.</h1>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Building">
+        <div class="feature-text">
+          <h2>Wide Selection</h2>
+          <p>We offer a diverse range of apartments to meet different preferences and budgets, ensuring you find the perfect fit.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80" alt="Interior">
+        <div class="feature-text">
+          <h2>Expert Support</h2>
+          <p>Our team of experienced professionals is here to guide you through every step of the purchasing process.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <img src="Yaaa.jpg" alt="Modern Building">
+        <div class="feature-text">
+          <h2>Affordable Prices</h2>
+          <p>Enjoy competitive and transparent pricing on all our available apartments, making your investment secure and straightforward.</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h2>Why Choose YAAMAA Trading PLC</h2>
+        <div class="subtitle">Committed to providing exceptional service and quality apartments to meet your real estate goals.</div>
+        
+        <div class="grid-2x2">
+          <div>
+            <h3>Reliability</h3>
+            <p>We have a proven track record of successful transactions and satisfied clients, ensuring your peace of mind.</p>
+          </div>
+          <div>
+            <h3>Transparency</h3>
+            <p>Our processes are clear and straightforward, with honest pricing and open communication throughout.</p>
+          </div>
+          <div>
+            <h3>Quality</h3>
+            <p>All apartments are selected for their high standards, modern design, and prime locations.</p>
+          </div>
+          <div>
+            <h3>Support</h3>
+            <p>From initial inquiry to final purchase, our team provides dedicated support every step of the way.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  
+  <div id="page-about" class="page-section">
+    <main class="container">
+      <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Office Meeting">
+        <div class="feature-text">
+          <h2>Customer-Centric Approach</h2>
+          <p>We prioritize our clients' needs by delivering personalized services and transparent processes to ensure complete satisfaction with every transaction.</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h2>Our Expert Team</h2>
+        <div class="subtitle">Dedicated to excellence in real estate and customer service.</div>
+
+        <div class="grid-3col">
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Manager</h3>
+              <div class="role">Ashenafi Reta</div>
+              <p>Leads our company with over 20 years of experience in real estate development and management, ensuring strategic growth and client focus.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Sales & Marketing Manager</h3>
+              <div class="role">Meseret Negash</div>
+              <p>Specializes in market analysis and client relations, driving our sales initiatives and expanding our reach.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Customer Service Supervisor</h3>
+              <div class="role">Meseret Negash</div>
+              <p>Ensures our clients receive attentive support and guidance throughout their property journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  
+  <div id="page-contact" class="page-section">
+    <main class="container">
+      <div class="contact-container">
+        <div>
+          <h2 style="margin-bottom: 10px;">Get in Touch with Us</h2>
+          <p style="color: #65a30d; margin-bottom: 20px;">We are here to assist you in finding your dream apartment. Reach out today for more information or to schedule a viewing.</p>
+          
+          
+          <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="_replyto" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <textarea name="message" rows="4" placeholder="Message" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Submit</button>
+          </form>
+        </div>
+
+        <div>
+          <h2 style="margin-bottom: 10px;">Contact & Location</h2>
+          <p style="margin-bottom: 15px;"><strong>Address:</strong> Lebu Mabrat In front of Chad embassy</p>
+          <p style="margin-bottom: 15px;"><strong>Hours:</strong> Mon-Fri 10am-5pm, Sat 1pm-5pm</p>
+          <p style="margin-bottom: 15px;"><strong>Phone:</strong> +251 930515344 or +251 911229285</p>
+          <p style="margin-bottom: 15px;"><strong>Email:</strong> negameseret@yahoo.com</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+ 
+  <footer>
+    &copy;2026 - Proudly built with Ashenafi Reta and Meseret Negash
+  </footer>
+
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(page => page.classList.remove('active-page'));
+      document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+
+      document.getElementById('page-' + pageId).classList.add('active-page');
+      document.getElementById('nav-' + pageId).classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
